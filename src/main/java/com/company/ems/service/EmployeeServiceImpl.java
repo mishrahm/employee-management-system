@@ -4,6 +4,8 @@ import java.util.List;
 
 import com.company.ems.model.Employee;
 import com.company.ems.dao.*;
+import com.company.ems.exception.EmployeeNotFoundException;
+import com.company.ems.service.*;
 
 public class EmployeeServiceImpl implements IEmployeeService {
 	private IEmployeeDAO employeeDAO = new EmployeeDAOImpl();
@@ -22,7 +24,7 @@ public class EmployeeServiceImpl implements IEmployeeService {
         }
 		Employee employee = employeeDAO.getEmployeeById(empId); //return emps object.
 		if(employee == null) {
-			 throw new RuntimeException("Employee not found with id: " + empId);
+			 throw new EmployeeNotFoundException("Employee not found with id: " + empId);
 		}
 		return employee;
 	}
@@ -66,7 +68,7 @@ public class EmployeeServiceImpl implements IEmployeeService {
 	        }
 		 Employee employee = employeeDAO.getEmployeeById(empId);
 		    if (employee == null) {
-		        throw new RuntimeException("Employee not found with id: " + empId);
+		        throw new EmployeeNotFoundException("Employee not found with id: " + empId);
 		    }
 		//calling DAO  
 		 employeeDAO.updateEmployeeSalary(empId, newSalary);
@@ -82,7 +84,7 @@ public class EmployeeServiceImpl implements IEmployeeService {
 		 //checkif exist then delete
 		Employee employee = employeeDAO.getEmployeeById(empId);
 		if(employee == null) {
-		    throw new RuntimeException("Employee not found with id: " + empId);
+		    throw new EmployeeNotFoundException("Cannot delete. Employee not found with id: " + empId);
 		}
 		employeeDAO.deleteEmployeeById(empId);
 	}
