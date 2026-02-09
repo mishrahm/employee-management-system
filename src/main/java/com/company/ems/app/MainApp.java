@@ -7,6 +7,11 @@ import com.company.ems.exception.EmployeeNotFoundException;
 import com.company.ems.model.Employee;
 import com.company.ems.service.EmployeeServiceImpl;
 
+/**
+ * Main console application for Employee Management System.
+ * Demonstrates layered architecture using DAO and Service layers.
+ */
+
 public class MainApp {
 
     // Toggle this flag:
@@ -18,10 +23,15 @@ public class MainApp {
 
         Scanner sc = new Scanner(System.in);
         EmployeeServiceImpl service = new EmployeeServiceImpl();
+        
+        System.out.println("=======================================");
+        System.out.println("  Welcome to Employee Management System ");
+        System.out.println("=======================================");
+
 
         while (true) {
 
-            System.out.println("\n============== EMPLOYEE MANAGEMENT SYSTEM =================");
+            System.out.println("\n");
             System.out.println("1. Add Employee");
             System.out.println("2. View All Employees");
             System.out.println("3. View Employee By ID");
