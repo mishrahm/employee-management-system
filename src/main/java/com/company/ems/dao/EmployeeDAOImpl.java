@@ -25,7 +25,7 @@ public class EmployeeDAOImpl implements IEmployeeDAO {
 			//execute 
 			while(rst.next()) {
 				
-				/* Way-1 Manual row-to-object Mapping. 
+				/** Way-1 Manual row-to-object Mapping. 
 				Employee emp = new Employee();
 				
 				emp.setEmpId(rst.getInt("emp_id")); //using setter 
@@ -37,8 +37,8 @@ public class EmployeeDAOImpl implements IEmployeeDAO {
 				employees.add(emp);
 				*/
 				
-				//Way-2 Constructor-based Mapping
-				// Column->emp_id, name, department, salary
+				///Way-2 Constructor-based Mapping
+				//Column->emp_id, name, department, salary
 				//Employee emp = new Employee(rst.getInt(1), rst.getString(2), rst.getString(3), rst.getDouble(4));
 				Employee emp = new Employee(rst.getInt("emp_id"), rst.getString("name"), rst.getString("department"), rst.getDouble("salary"));
 				employees.add(emp);
@@ -84,7 +84,6 @@ public class EmployeeDAOImpl implements IEmployeeDAO {
 	public void addEmployee(Employee employee) {
 		String sql = "insert into employee(emp_id, name, department, salary) values (?,?,?,?)";
 		try(
-				Scanner sc = new Scanner(System.in);
 				Connection cn = DBUtil.getConnection();
 				PreparedStatement pst = cn.prepareStatement(sql);
 				){

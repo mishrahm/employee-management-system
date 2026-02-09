@@ -9,155 +9,157 @@ import com.company.ems.service.EmployeeServiceImpl;
 
 public class MainApp {
 
-	public static void main(String[] args) {
-		
-		Scanner sc = new Scanner(System.in);
-		EmployeeServiceImpl service = new EmployeeServiceImpl();
-		
-		while(true)
-		{
-			//console menu
-			System.out.println("\n============== EMPLOYEE MANAGEMENT SYSTEM =================");
-			System.out.println("1. Add Employee");
-		    System.out.println("2. View All Employees");
-		    System.out.println("3. View Employee By ID");
-		    System.out.println("4. Update Employee Salary");
-		    System.out.println("5. Delete Employee");
-		    System.out.println("0. Exit");
-		    
-		    //choice
-		    System.out.println("Please, enter your choice");
-		    int choice = sc.nextInt();
-		    
-		    //switch case
-		    switch (choice) {
-			case 1://Add Employee
-				try {
-			        System.out.print("Enter Employee ID: ");
-			        int empId = sc.nextInt();
+    // Toggle this flag:
+    // true  -> Developer mode (prints full stack trace)
+    // false -> User mode (clean messages only)
+    private static final boolean DEV_MODE = true;
 
-			        System.out.print("Enter Name: ");
-			        String name = sc.next();
+    public static void main(String[] args) {
 
-			        System.out.print("Enter Department: ");
-			        String department = sc.next();
+        Scanner sc = new Scanner(System.in);
+        EmployeeServiceImpl service = new EmployeeServiceImpl();
 
-			        System.out.print("Enter Salary: ");
-			        double salary = sc.nextDouble();
+        while (true) {
 
-			        Employee emp = new Employee(empId, name, department, salary);
+            System.out.println("\n============== EMPLOYEE MANAGEMENT SYSTEM =================");
+            System.out.println("1. Add Employee");
+            System.out.println("2. View All Employees");
+            System.out.println("3. View Employee By ID");
+            System.out.println("4. Update Employee Salary");
+            System.out.println("5. Delete Employee");
+            System.out.println("0. Exit");
 
-			        service.addEmployee(emp);
+            System.out.print("Please, enter your choice: ");
+            int choice = sc.nextInt();
 
-			        System.out.println("Employee added successfully.");
+            try {
 
-			    } catch (IllegalArgumentException e) {
-			        System.out.println("Input error: " + e.getMessage());
-			    } catch (Exception e) {
-			        System.out.println("Error: " + e.getMessage());
-			    }
-				
-				break;
-			
-			case 2: // View All Employees
-				try {
-			        List<Employee> employees = service.getAllEmployees();
+                switch (choice) {
 
-			        if (employees.isEmpty()) {
-			            System.out.println("No employees found.");
-			        } else {
-			            System.out.println("\n--- Employee List ---");
-			            for (Employee e : employees) {
-			                System.out.println(e);
-			            }
-			        }
+                case 1: // Add Employee
+                    addEmployee(sc, service);
+                    break;
 
-			    } catch (Exception e) {
-			        System.out.println("Error fetching employees: " + e.getMessage());
-			    }
-				
-				break;
-				
-			case 3: // View Employee By ID
-				try {
-			        System.out.print("Enter Employee ID: ");
-			        int empId = sc.nextInt();
+                case 2: // View All Employees
+                    viewAllEmployees(service);
+                    break;
 
-			        Employee employee = service.getEmployeeById(empId);
+                case 3: // View Employee By ID
+                    viewEmployeeById(sc, service);
+                    break;
 
-			        System.out.println("\nEmployee Details:");
-			        System.out.println(employee);
+                case 4: // Update Salary
+                    updateSalary(sc, service);
+                    break;
 
-			    } catch (EmployeeNotFoundException e) {
-			        System.out.println(e.getMessage());
-			    } catch (IllegalArgumentException e) {
-			        System.out.println("Input error: " + e.getMessage());
-			    } catch (Exception e) {
-			        System.out.println("Error: " + e.getMessage());
-			    }
-	
-				break;
-				
-			case 4: // Update Employee Salary
-				try {
-			        System.out.print("Enter Employee ID: ");
-			        int empId = sc.nextInt();
+                case 5: // Delete Employee
+                    deleteEmployee(sc, service);
+                    break;
 
-			        System.out.print("Enter New Salary: ");
-			        double newSalary = sc.nextDouble();
+                case 0:
+                    System.out.println("Exiting application...");
+                    sc.close();
+                    System.exit(0);
 
-			        service.updateEmployeeSalary(empId, newSalary);
+                default:
+                    System.out.println("Invalid choice. Try again.");
+                }
 
-			        System.out.println("Employee salary updated successfully.");
+            } catch (EmployeeNotFoundException e) {
+                System.out.println(e.getMessage());
 
-			    } catch (EmployeeNotFoundException e) {
-			        System.out.println(e.getMessage());
-			    } catch (IllegalArgumentException e) {
-			        System.out.println("Input error: " + e.getMessage());
-			    } catch (Exception e) {
-			        System.out.println("Error: " + e.getMessage());
-			    }
-	
-				break;
-				
-			case 5: //Delete Employee
-				try {
-			        System.out.print("Enter Employee ID to delete: ");
-			        int empId = sc.nextInt();
+            } catch (IllegalArgumentException e) {
+                System.out.println("Input error: " + e.getMessage());
 
-			        System.out.print("Are you sure you want to delete this employee? (yes/no): ");
-			        String confirm = sc.next();
+            } catch (Exception e) {
+                handleException(e);
+            }
+        }
+    }//End of main() method.
 
-			        if (!confirm.equalsIgnoreCase("yes")) {
-			            System.out.println("Delete operation cancelled.");
-			            break;
-			        }
+    // ================= Helper Methods =================
 
-			        service.deleteEmployeeById(empId);
+    private static void addEmployee(Scanner sc, EmployeeServiceImpl service) {
+        System.out.print("Enter Employee ID: ");
+        int empId = sc.nextInt();
 
-			        System.out.println("Employee deleted successfully.");
+        System.out.print("Enter Name: ");
+        String name = sc.next();
 
-			    } catch (EmployeeNotFoundException e) {
-			        System.out.println(e.getMessage());
-			    } catch (IllegalArgumentException e) {
-			        System.out.println("Input error: " + e.getMessage());
-			    } catch (Exception e) {
-			        System.out.println("Error: " + e.getMessage());
-			    }
-	
-				break;
-				
-			case 0:
-				 System.out.println("Exiting application...");
-	             sc.close();
-	             System.exit(0);
-				
-			default:
-				  System.out.println("Invalid choice. Try again.");
-			}
-		    
-		}
+        System.out.print("Enter Department: ");
+        String department = sc.next();
 
-	}
+        System.out.print("Enter Salary: ");
+        double salary = sc.nextDouble();
 
+        Employee emp = new Employee(empId, name, department, salary);
+        service.addEmployee(emp);
+
+        System.out.println("Employee added successfully.");
+    }
+
+    private static void viewAllEmployees(EmployeeServiceImpl service) {
+        List<Employee> employees = service.getAllEmployees();
+
+        if (employees.isEmpty()) {
+            System.out.println("No employees found.");
+        } else {
+            System.out.println("\n--- Employee List ---");
+            employees.forEach(System.out::println);
+        }
+    }
+
+    private static void viewEmployeeById(Scanner sc, EmployeeServiceImpl service) {
+        System.out.print("Enter Employee ID: ");
+        int empId = sc.nextInt();
+
+        Employee employee = service.getEmployeeById(empId);
+        System.out.println("\nEmployee Details:");
+        System.out.println(employee);
+    }
+
+    private static void updateSalary(Scanner sc, EmployeeServiceImpl service) {
+        System.out.print("Enter Employee ID: ");
+        int empId = sc.nextInt();
+
+        System.out.print("Enter New Salary: ");
+        double newSalary = sc.nextDouble();
+
+        service.updateEmployeeSalary(empId, newSalary);
+        System.out.println("Employee salary updated successfully.");
+    }
+
+    private static void deleteEmployee(Scanner sc, EmployeeServiceImpl service) {
+        System.out.print("Enter Employee ID to delete: ");
+        int empId = sc.nextInt();
+
+        System.out.print("Are you sure you want to delete this employee? (yes/no): ");
+        String confirm = sc.next();
+
+        if (!confirm.equalsIgnoreCase("yes")) {
+            System.out.println("Delete operation cancelled.");
+            return;
+        }
+
+        service.deleteEmployeeById(empId);
+        System.out.println("Employee deleted successfully.");
+    }
+
+    // ================= Centralized Exception Handling =================
+
+    private static void handleException(Exception e) {
+
+        System.out.println("Something went wrong while processing your request.");
+
+        if (DEV_MODE) {
+            System.out.println("\n--- Developer Diagnostic Information ---");
+            e.printStackTrace();
+
+            // Print ROOT cause only (pure gold for JDBC debugging)
+            if (e.getCause() != null) {
+                System.out.println("\n--- Root Cause ---");
+                e.getCause().printStackTrace();
+            }
+        }
+    }
 }
